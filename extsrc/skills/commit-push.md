@@ -1,6 +1,6 @@
 ---
 name: commit-push
-description: Commit and push changes in a git session repo - stage all, concise conventional message, push to origin. Use for "commit and push".
+description: Stage all, commit with a concise conventional message, push to origin.
 ---
 
 # Commit and push
