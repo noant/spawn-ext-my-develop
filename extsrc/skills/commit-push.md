@@ -5,8 +5,6 @@ description: Commit and push changes in a git session repo - stage all, concise 
 
 # Commit and push
 
-Part of the spawn-my-develop methodology (repo session: git_create_session(repository: spawn-my-develop)).
-
 1. Pre-check: `git status --short`; `git branch --show-current`.
    - If unrelated files present in the tree, ask whether to include them.
    - Branch resolution:
