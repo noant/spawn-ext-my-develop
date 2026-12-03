@@ -7,9 +7,20 @@ description: Commit and push changes in a git session repo - stage all, concise 
 
 Part of the spawn-my-develop methodology (repo session: git_create_session(repository: spawn-my-develop)).
 
-1. `git status --short`; `git branch --show-current`.
-   - If unrelated files present in the tree, ask whether to include them;
-     otherwise commit and push immediately.
-2. `git add -A && git commit -m "<message>"` - conventional style (`feat:`, `fix:`, `chore:`, `refactor:`), lowercase, English.
-3. `git push origin {branch}`; report commit hash and push result.
+1. Pre-check: `git status --short`; `git branch --show-current`.
+   - If unrelated files present in the tree, ask whether to include them.
+2. ALWAYS pull before committing: `git pull --rebase origin {branch}` (or `git pull origin {branch}` if rebase is not the repo convention).
+   - Inspect newly fetched commits. If any of them touch the same files or
+     functionality that the current working-tree changes are about
+     (potentially breaking what was just done), STOP and inform the user:
+     - If `git pull` reports merge/rebase conflicts: do not resolve silently.
+       Show the conflicting files and propose a merge/resolution variant
+       (e.g. rebase ours on top / keep theirs / manual merge), then wait for
+       the user's decision.
+     - If no hard conflict but incoming commits clearly overlap with the
+       current work (same files, same feature area): do not commit yet.
+       Point this out to the user with the list of incoming commits and the
+       overlap, and wait for confirmation before proceeding.
+3. `git add -A && git commit -m "<message>"` - conventional style (`feat:`, `fix:`, `chore:`, `refactor:`), lowercase, English.
+4. `git push origin {branch}`; report commit hash and push result.
    - Always push right after committing; never leave commits unpushed.
