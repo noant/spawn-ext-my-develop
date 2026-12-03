@@ -2,7 +2,7 @@ schema: 1
 
 name: my-develop
 
-version: "2.1.1"
+version: "2.1.2"
 
 hints:
   global:
