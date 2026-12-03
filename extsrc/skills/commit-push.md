@@ -9,7 +9,7 @@ Part of the spawn-my-develop methodology (repo session: git_create_session(repos
 
 1. Pre-check: `git status --short`; `git branch --show-current`.
    - If unrelated files present in the tree, ask whether to include them.
-2. ALWAYS pull before committing: `git pull --rebase origin {branch}` (or `git pull origin {branch}` if rebase is not the repo convention).
+2. ALWAYS pull before committing: `git pull origin {branch}`. Use `git pull --rebase origin {branch}` only if the repo convention is rebase-based or the user asks for it.
    - Inspect newly fetched commits. If any of them touch the same files or
      functionality that the current working-tree changes are about
      (potentially breaking what was just done), STOP and inform the user:
