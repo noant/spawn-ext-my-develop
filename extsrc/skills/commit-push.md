@@ -21,8 +21,8 @@ description: Stage all, commit with a concise conventional message, push to orig
      - No conflict but clear overlap: show incoming commits and the overlap,
        wait for confirmation before committing.
 3. Commit and push in one command:
-   `git add -A && git commit -m "<message>" -m "LLM-Model: <provider/model>" && git push origin {branch}`
+   `git add -A && git commit -m "<message>" -m "Model: <provider/model>" && git push origin {branch}`
    - Message: conventional style (`feat:`, `fix:`, `chore:`, `refactor:`), lowercase, English.
-   - Trailer `LLM-Model: <provider/model>` - current LLM model, resolved at
+   - Trailer `Model: <provider/model>` - current LLM model, resolved at
      runtime; never hardcode a stale name.
    - Report commit hash and push result; never leave commits unpushed.
