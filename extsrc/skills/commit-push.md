@@ -22,5 +22,8 @@ Part of the spawn-my-develop methodology (repo session: git_create_session(repos
        Point this out to the user with the list of incoming commits and the
        overlap, and wait for confirmation before proceeding.
 3. `git add -A && git commit -m "<message>"` - conventional style (`feat:`, `fix:`, `chore:`, `refactor:`), lowercase, English.
+   - Append a trailer with the current LLM provider (model) that made the changes:
+     `git commit -m "<message>" -m "LLM-Model: <provider/model>"` (resolve the actual
+     current provider/model at runtime, e.g. GLM-5.3-flash; never hardcode a stale name).
 4. `git push origin {branch}`; report commit hash and push result.
    - Always push right after committing; never leave commits unpushed.
