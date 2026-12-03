@@ -9,6 +9,14 @@ Part of the spawn-my-develop methodology (repo session: git_create_session(repos
 
 1. Pre-check: `git status --short`; `git branch --show-current`.
    - If unrelated files present in the tree, ask whether to include them.
+   - Branch resolution:
+     - Empty result (detached HEAD, e.g. session created on a tag/commit):
+       the target branch is unclear - STOP and ask the user which branch
+       to use (offer `git checkout -b <name>`).
+     - Branch exists but has no remote counterpart yet: it is clear which
+       branch to use - proceed, and on push use `git push -u origin {branch}`.
+     - Always pass `origin {branch}` explicitly to pull/push; do not rely on
+       upstream configuration or plain `git pull`.
 2. ALWAYS pull before committing: `git pull origin {branch}`. Use `git pull --rebase origin {branch}` only if the repo convention is rebase-based or the user asks for it.
    - Inspect newly fetched commits. If any of them touch the same files or
      functionality that the current working-tree changes are about
