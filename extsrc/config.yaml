@@ -2,7 +2,7 @@ schema: 1
 
 name: my-develop
 
-version: "2.1.2"
+version: "2.2.0"
 
 hints:
   global:
@@ -119,10 +119,6 @@ files:
     localRead: no
 
 skills:
-  commit-push.md:
-    name: commit-push
-    description: "Commit and push changes in a git session repo - stage all, concise conventional message, push to origin."
-
   feature-fullstack.md:
     name: feature-fullstack
     description: "Scaffold a full-stack feature (backend + frontend)."

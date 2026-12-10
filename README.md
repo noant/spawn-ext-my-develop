@@ -8,7 +8,6 @@ Personal development methodology pack for [Spawn](https://github.com/noant/spawn
 - Backend conventions: C# fluent style, DI, EF Core, WebApi minimal endpoints, processors/workers/jobs, domain errors.
 - Frontend conventions: SPA layout, React Query + Zustand, forms and i18n, domain error handling, UI design quality bar.
 - Skills:
-  - `commit-push` — commit and push changes in a git session repo.
   - `feature-fullstack` — scaffold a full-stack feature end to end.
   - `feature-backend` — backend half: abstractions, implementation, DI, endpoints.
   - `feature-frontend` — frontend half: page, API layer, state, i18n.
